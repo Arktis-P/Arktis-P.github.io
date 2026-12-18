@@ -30,6 +30,7 @@ PUBLISH_FILES = (
     "works/spriteforge/index.html",
     "works/project-rv/index.html",
     "privacy.html",
+    "works/riftworks/privacy/index.html",
     "app-ads.txt",
     "404.html",
 )
@@ -105,6 +106,9 @@ def validate_output(repo: Path) -> tuple[Path, list[str]]:
         current = (dist / filename).read_bytes()
         approved = (repo / "public" / filename).read_bytes()
         require(current == approved, f"dist/{filename} differs from the approved source")
+    riftworks_policy = "works/riftworks/privacy/index.html"
+    require((dist / riftworks_policy).read_bytes() == (repo / "public" / riftworks_policy).read_bytes(),
+            "Riftworks privacy page differs from source")
     for rel, link in EXPECTED_LINKS.items():
         html = (dist / rel).read_text(encoding="utf-8")
         require(link in html, f"Built {rel} missing expected outbound link: {link}")
