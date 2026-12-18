@@ -28,5 +28,6 @@ sitemap.xml
 works/anvil-bastion/index.html
 works/index.html
 works/project-rv/index.html
+works/riftworks/privacy/index.html
 works/spriteforge/index.html
 works/virtualqhdmirror/index.html
